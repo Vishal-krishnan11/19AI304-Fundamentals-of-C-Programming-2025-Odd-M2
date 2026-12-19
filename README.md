@@ -56,7 +56,29 @@
 ### Step 11:
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int main(void) {
+    float math, science, english, average;
+    char grade;
+    printf("Enter marks for Math, Science and English: \n");
+    if (scanf("%f %f %f", &math, &science, &english) != 3) return 1;
+    average = (math + science + english) / 3.0f;
+    if (average >= 90.0f) grade = 'A';
+    else if (average >= 75.0f) grade = 'B';
+    else if (average >= 50.0f) grade = 'C';
+    else grade = 'F';
+    printf("Average: %.2f\nGrade: %c\n", average, grade);
+    return 0;
+}
+```
 # Output:
+```text
+Enter marks for Math, Science and English: 
+Average: 90.00
+Grade: A
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +110,29 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+```c
+#include <stdio.h>
+
+int main(void) {
+    int number = 15;
+    for (int i = 1; i <= 10; i++)
+        printf("%d x %d = %d\n", number, i, number * i);
+    return 0;
+}
+```
 # Output:
+```text
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +175,28 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n, i = 2, f = 0;
+    printf("Enter a number: \n");
+    if (scanf("%d", &n) != 1) return 1;
+    if (n < 2) f = 1;
+    while (i <= n / i && !f) {
+        if (n % i == 0) f = 1;
+        i++;
+    }
+    if (f == 0) printf("Prime\n");
+    else printf("Not prime\n");
+    return 0;
+}
+```
 # Output:
+```text
+Enter a number: 
+Prime
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +244,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n, i, j, k;
+    printf("Enter n: \n");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 9) return 1;
+    for (i = 1; i <= n; i++) {
+        for (j = i; j <= n; j++) {
+            if (i == 1 || j == i) printf("%d", j);
+            else printf(" ");
+        }
+        k = n - 1;
+        for (j = 1; j < i; j++, k--) {
+            if (i == n || j == i - 1) printf("%d", k);
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
 # Output:
+```text
+Enter n: 
+12345
+2   4
+3   3
+4   2
+54321
+```
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +327,32 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+# Program:
+```c
+#include <stdio.h>
+
+int main(void) {
+    int i, j;
+    printf("0\n");
+    for (i = 7; i >= 1; i--) {
+        for (j = i; j <= 7; j++) printf("%d ", j);
+        printf("0");
+        for (j = 7; j >= i; j--) printf(" %d", j);
+        printf("\n");
+    }
+    return 0;
+}
+```
+# Output:
+```text
+0
+7 0 7
+6 7 0 7 6
+5 6 7 0 7 6 5
+4 5 6 7 0 7 6 5 4
+3 4 5 6 7 0 7 6 5 4 3
+2 3 4 5 6 7 0 7 6 5 4 3 2
+1 2 3 4 5 6 7 0 7 6 5 4 3 2 1
+```
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
-
